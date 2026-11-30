@@ -1,6 +1,6 @@
 import io
+import csv
 import json
-import pandas as pd
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from models.schemas import SearchRequest, SearchResponse
@@ -20,9 +20,15 @@ async def export_csv(request: SearchRequest):
     posts, ranked = await run_pipeline(request.phrase)
     post_map = {p.post_id: p.url for p in posts}
 
-    rows = []
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=[
+        "name", "linkedin_url", "current_role", "organisation",
+        "location", "commented_on_posts", "school_ecosystem_indicators",
+        "relevance_score", "explanation",
+    ])
+    writer.writeheader()
     for c in ranked:
-        rows.append({
+        writer.writerow({
             "name": c.name,
             "linkedin_url": c.linkedin_url,
             "current_role": c.current_role or "",
@@ -33,10 +39,6 @@ async def export_csv(request: SearchRequest):
             "relevance_score": c.relevance_score,
             "explanation": c.explanation,
         })
-
-    df = pd.DataFrame(rows)
-    buf = io.StringIO()
-    df.to_csv(buf, index=False)
     buf.seek(0)
 
     return StreamingResponse(
