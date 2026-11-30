@@ -1,8 +1,10 @@
 # LinkedIn Influencer Discovery Tool
 
+![MIT License](https://img.shields.io/badge/license-MIT-green?style=flat-square) ![Python](https://img.shields.io/badge/Python-3.11+-blue?style=flat-square&logo=python&logoColor=white) ![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js) ![Groq](https://img.shields.io/badge/Groq-LLaMA3-orange?style=flat-square) ![FastAPI](https://img.shields.io/badge/FastAPI-green?style=flat-square&logo=fastapi&logoColor=white)
+
 You type a phrase. It finds LinkedIn posts on that topic, pulls out everyone engaging with them, and ranks them by relevance to the school education space — scored and explained by an LLM, exportable in one click.
 
-Built for the EDXSO AI Intern Assignment.
+> Built for the [EDXSO](https://edxso.com) AI Intern Assignment.
 
 ---
 
@@ -11,7 +13,7 @@ Built for the EDXSO AI Intern Assignment.
 1. Enter a phrase like `"K12 B2B Sales"`
 2. Five relevant LinkedIn posts are fetched
 3. All commenters are extracted and de-duplicated
-4. Groq LLM scores each profile concurrently for school-ecosystem relevance
+4. [Groq](https://console.groq.com) LLM scores each profile concurrently for school-ecosystem relevance
 5. Results come back ranked, with a one-line reason per person
 6. Export as CSV or JSON whenever you're ready
 
@@ -21,10 +23,10 @@ Built for the EDXSO AI Intern Assignment.
 
 | Layer | Tech |
 |---|---|
-| Backend | Python, FastAPI, Pydantic |
-| AI | Groq API — `llama3-70b-8192` |
-| Frontend | Next.js 14, React, Tailwind CSS |
-| Export | Pandas (CSV), JSON |
+| Backend | [Python](https://python.org) · [FastAPI](https://fastapi.tiangolo.com) · [Pydantic](https://docs.pydantic.dev) |
+| AI | [Groq API](https://console.groq.com) — `llama3-70b-8192` |
+| Frontend | [Next.js 14](https://nextjs.org) · [React](https://react.dev) · [Tailwind CSS](https://tailwindcss.com) |
+| Export | CSV · JSON |
 
 ---
 
@@ -64,7 +66,7 @@ Runs at `http://localhost:3000`.
 
 | Variable | Required | Notes |
 |---|---|---|
-| `GROQ_API_KEY` | Yes | From console.groq.com |
+| `GROQ_API_KEY` | Yes | From [console.groq.com](https://console.groq.com) |
 | `ALLOWED_ORIGINS` | No | CORS origins, default: `http://localhost:3000` |
 
 **Frontend `.env.local`**
@@ -77,16 +79,10 @@ Runs at `http://localhost:3000`.
 
 ## Data note
 
-The tool ships with a clearly labelled test dataset (`backend/data/test_dataset.json`) — realistic but fictional profiles. LinkedIn has no public API for post search or comment retrieval, so production use would need an official LinkedIn API, a licensed provider like Proxycurl, or user-supplied post URLs.
+Ships with a clearly labelled test dataset (`backend/data/test_dataset.json`) — realistic but fictional profiles. LinkedIn has no public API for post search or comment retrieval, so production use would need an [official LinkedIn API](https://developer.linkedin.com), a licensed provider like [Proxycurl](https://nubela.co/proxycurl), or user-supplied post URLs.
 
 ---
 
 ## License
 
-MIT © 2025 EDXSO
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+[MIT](./LICENSE) © 2025 EDXSO
