@@ -1,72 +1,46 @@
+import io
+import json
+import pandas as pd
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
-from models.schemas import SearchRequest, SearchResponse, Post, Commenter, RankedCommenter
-from services.data_service import get_posts, get_commenters
-from services.ai_service import analyze_commenter
-import pandas as pd
-import io
+from models.schemas import SearchRequest, SearchResponse
+from services.ranking_service import run_pipeline
 
 router = APIRouter()
 
 
 @router.post("/search", response_model=SearchResponse)
 def search(request: SearchRequest):
-    posts_raw = get_posts()
-    commenters_raw = get_commenters()
-
-    posts = [Post(**p) for p in posts_raw]
-
-    ranked = []
-    for c in commenters_raw:
-        analysis = analyze_commenter(c)
-        ranked.append(RankedCommenter(
-            name=c["name"],
-            linkedin_url=c["linkedin_url"],
-            current_role=c.get("current_role"),
-            organisation=c.get("organisation"),
-            location=c.get("location"),
-            commented_on=c["commented_on"],
-            school_ecosystem_indicators=analysis.get("school_ecosystem_indicators", []),
-            relevance_score=analysis.get("relevance_score", 0.0),
-            explanation=analysis.get("explanation", ""),
-        ))
-
-    ranked.sort(key=lambda x: x.relevance_score, reverse=True)
-
+    posts, ranked = run_pipeline(request.phrase)
     return SearchResponse(phrase=request.phrase, posts=posts, ranked_commenters=ranked)
 
 
 @router.post("/export/csv")
 def export_csv(request: SearchRequest):
-    posts_raw = get_posts()
-    commenters_raw = get_commenters()
-
-    post_map = {p["post_id"]: p["url"] for p in posts_raw}
+    posts, ranked = run_pipeline(request.phrase)
+    post_map = {p.post_id: p.url for p in posts}
 
     rows = []
-    for c in commenters_raw:
-        analysis = analyze_commenter(c)
+    for c in ranked:
         rows.append({
-            "name": c["name"],
-            "linkedin_url": c["linkedin_url"],
-            "current_role": c.get("current_role", ""),
-            "organisation": c.get("organisation", ""),
-            "location": c.get("location", ""),
-            "commented_on_posts": " | ".join([post_map.get(pid, pid) for pid in c["commented_on"]]),
-            "school_ecosystem_indicators": ", ".join(analysis.get("school_ecosystem_indicators", [])),
-            "relevance_score": analysis.get("relevance_score", 0.0),
-            "explanation": analysis.get("explanation", ""),
+            "name": c.name,
+            "linkedin_url": c.linkedin_url,
+            "current_role": c.current_role or "",
+            "organisation": c.organisation or "",
+            "location": c.location or "",
+            "commented_on_posts": " | ".join([post_map.get(pid, pid) for pid in c.commented_on]),
+            "school_ecosystem_indicators": ", ".join(c.school_ecosystem_indicators),
+            "relevance_score": c.relevance_score,
+            "explanation": c.explanation,
         })
 
-    rows.sort(key=lambda x: x["relevance_score"], reverse=True)
-
     df = pd.DataFrame(rows)
-    output = io.StringIO()
-    df.to_csv(output, index=False)
-    output.seek(0)
+    buf = io.StringIO()
+    df.to_csv(buf, index=False)
+    buf.seek(0)
 
     return StreamingResponse(
-        io.BytesIO(output.getvalue().encode()),
+        io.BytesIO(buf.getvalue().encode()),
         media_type="text/csv",
         headers={"Content-Disposition": "attachment; filename=influencers.csv"},
     )
@@ -74,11 +48,16 @@ def export_csv(request: SearchRequest):
 
 @router.post("/export/json")
 def export_json(request: SearchRequest):
-    result = search(request)
-    import json
-    output = json.dumps(result.model_dump(), indent=2, ensure_ascii=False)
+    posts, ranked = run_pipeline(request.phrase)
+
+    output = {
+        "phrase": request.phrase,
+        "posts": [p.model_dump() for p in posts],
+        "ranked_commenters": [c.model_dump() for c in ranked],
+    }
+
     return StreamingResponse(
-        io.BytesIO(output.encode()),
+        io.BytesIO(json.dumps(output, indent=2, ensure_ascii=False).encode()),
         media_type="application/json",
         headers={"Content-Disposition": "attachment; filename=influencers.json"},
     )
