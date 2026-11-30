@@ -1,16 +1,39 @@
-type RankedCommenter = {
-  name: string;
-  linkedin_url: string;
-  current_role: string | null;
-  organisation: string | null;
-  location: string | null;
-  commented_on: string[];
-  school_ecosystem_indicators: string[];
-  relevance_score: number;
-  explanation: string;
-};
+import { RankedCommenter } from "@/types";
+
+function ScoreBar({ score }: { score: number }) {
+  const pct = Math.round(score * 100);
+  const color =
+    score >= 0.8 ? "bg-green-500" : score >= 0.5 ? "bg-yellow-400" : "bg-red-400";
+
+  return (
+    <div className="flex items-center gap-2 min-w-[80px]">
+      <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+        <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
+      </div>
+      <span
+        className={`text-xs font-semibold w-8 text-right ${
+          score >= 0.8
+            ? "text-green-600"
+            : score >= 0.5
+            ? "text-yellow-600"
+            : "text-red-500"
+        }`}
+      >
+        {pct}%
+      </span>
+    </div>
+  );
+}
 
 export default function ResultsTable({ commenters }: { commenters: RankedCommenter[] }) {
+  if (commenters.length === 0) {
+    return (
+      <div className="text-center py-12 text-gray-400 text-sm border border-gray-200 rounded-lg">
+        No commenters found.
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-x-auto rounded-lg border border-gray-200">
       <table className="w-full text-sm">
@@ -44,13 +67,15 @@ export default function ResultsTable({ commenters }: { commenters: RankedComment
                 <p className="text-gray-800">{c.current_role || "—"}</p>
                 <p className="text-xs text-gray-500">{c.organisation || "—"}</p>
               </td>
-              <td className="px-4 py-3 text-gray-600">{c.location || "—"}</td>
+              <td className="px-4 py-3 text-gray-600 whitespace-nowrap">
+                {c.location || "—"}
+              </td>
               <td className="px-4 py-3">
                 <div className="flex flex-wrap gap-1">
                   {c.school_ecosystem_indicators.map((tag, j) => (
                     <span
                       key={j}
-                      className="bg-blue-50 text-blue-700 text-xs px-2 py-0.5 rounded-full"
+                      className="bg-blue-50 text-blue-700 text-xs px-2 py-0.5 rounded-full whitespace-nowrap"
                     >
                       {tag}
                     </span>
@@ -58,19 +83,11 @@ export default function ResultsTable({ commenters }: { commenters: RankedComment
                 </div>
               </td>
               <td className="px-4 py-3">
-                <span
-                  className={`font-semibold ${
-                    c.relevance_score >= 0.8
-                      ? "text-green-600"
-                      : c.relevance_score >= 0.5
-                      ? "text-yellow-600"
-                      : "text-red-500"
-                  }`}
-                >
-                  {(c.relevance_score * 100).toFixed(0)}%
-                </span>
+                <ScoreBar score={c.relevance_score} />
               </td>
-              <td className="px-4 py-3 text-gray-600 max-w-xs">{c.explanation}</td>
+              <td className="px-4 py-3 text-gray-600 max-w-xs text-xs leading-relaxed">
+                {c.explanation}
+              </td>
             </tr>
           ))}
         </tbody>
