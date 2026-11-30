@@ -1,18 +1,19 @@
 import os
 import json
-from groq import Groq
+import asyncio
+from groq import AsyncGroq
 
-client = None
+_client = None
 
 
 def get_client():
-    global client
-    if client is None:
-        client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-    return client
+    global _client
+    if _client is None:
+        _client = AsyncGroq(api_key=os.getenv("GROQ_API_KEY"))
+    return _client
 
 
-def analyze_commenter(commenter: dict) -> dict:
+async def analyze_commenter(commenter: dict) -> dict:
     post_count = len(commenter.get("commented_on", []))
 
     prompt = f"""You are an expert at identifying professionals relevant to the school education ecosystem.
@@ -37,7 +38,7 @@ Scoring guide:
 Return only valid JSON."""
 
     try:
-        response = get_client().chat.completions.create(
+        response = await get_client().chat.completions.create(
             model="llama3-70b-8192",
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
@@ -52,8 +53,9 @@ Return only valid JSON."""
         }
 
 
-def analyze_batch(commenters: list[dict]) -> list[dict]:
-    return [analyze_commenter(c) for c in commenters]
+async def analyze_all(commenters: list[dict]) -> list[dict]:
+    tasks = [analyze_commenter(c) for c in commenters]
+    return await asyncio.gather(*tasks)
 
 
 def _parse_json(text: str) -> dict:

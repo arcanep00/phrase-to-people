@@ -10,14 +10,14 @@ router = APIRouter()
 
 
 @router.post("/search", response_model=SearchResponse)
-def search(request: SearchRequest):
-    posts, ranked = run_pipeline(request.phrase)
+async def search(request: SearchRequest):
+    posts, ranked = await run_pipeline(request.phrase)
     return SearchResponse(phrase=request.phrase, posts=posts, ranked_commenters=ranked)
 
 
 @router.post("/export/csv")
-def export_csv(request: SearchRequest):
-    posts, ranked = run_pipeline(request.phrase)
+async def export_csv(request: SearchRequest):
+    posts, ranked = await run_pipeline(request.phrase)
     post_map = {p.post_id: p.url for p in posts}
 
     rows = []
@@ -47,8 +47,8 @@ def export_csv(request: SearchRequest):
 
 
 @router.post("/export/json")
-def export_json(request: SearchRequest):
-    posts, ranked = run_pipeline(request.phrase)
+async def export_json(request: SearchRequest):
+    posts, ranked = await run_pipeline(request.phrase)
 
     output = {
         "phrase": request.phrase,
