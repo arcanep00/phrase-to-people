@@ -32,7 +32,7 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
       <button
         onClick={toggle}
         aria-label="Toggle dark mode"
-        className="fixed top-4 left-4 z-50 flex items-center gap-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 px-3 py-1.5 rounded-full text-xs font-medium shadow-sm transition-colors"
+        className="fixed top-3 left-3 z-50 flex items-center gap-1.5 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 px-4 py-2 rounded-full text-xs font-semibold shadow-md transition-colors"
       >
         {dark ? (
           <>

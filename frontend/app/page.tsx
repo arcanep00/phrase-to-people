@@ -53,7 +53,7 @@ export default function Home() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-4 py-10">
+    <main className="max-w-6xl mx-auto px-4 pt-16 pb-10">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-50 mb-1">
           LinkedIn Influencer Discovery
