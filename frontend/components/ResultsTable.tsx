@@ -7,16 +7,16 @@ function ScoreBar({ score }: { score: number }) {
 
   return (
     <div className="flex items-center gap-2 min-w-[80px]">
-      <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+      <div className="flex-1 h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
         <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
       </div>
       <span
         className={`text-xs font-semibold w-8 text-right ${
           score >= 0.8
-            ? "text-green-600"
+            ? "text-green-600 dark:text-green-400"
             : score >= 0.5
-            ? "text-yellow-600"
-            : "text-red-500"
+            ? "text-yellow-600 dark:text-yellow-400"
+            : "text-red-500 dark:text-red-400"
         }`}
       >
         {pct}%
@@ -28,46 +28,49 @@ function ScoreBar({ score }: { score: number }) {
 export default function ResultsTable({ commenters }: { commenters: RankedCommenter[] }) {
   if (commenters.length === 0) {
     return (
-      <div className="text-center py-12 text-gray-400 text-sm border border-gray-200 rounded-lg">
+      <div className="text-center py-12 text-gray-400 dark:text-gray-500 text-sm border border-gray-200 dark:border-gray-700 rounded-lg">
         No commenters found.
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-gray-200">
+    <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
       <table className="w-full text-sm">
-        <thead className="bg-gray-50 border-b border-gray-200">
+        <thead className="bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
           <tr>
-            <th className="text-left px-4 py-3 font-medium text-gray-600">Name</th>
-            <th className="text-left px-4 py-3 font-medium text-gray-600">Role & Org</th>
-            <th className="text-left px-4 py-3 font-medium text-gray-600">Location</th>
-            <th className="text-left px-4 py-3 font-medium text-gray-600">Indicators</th>
-            <th className="text-left px-4 py-3 font-medium text-gray-600">Score</th>
-            <th className="text-left px-4 py-3 font-medium text-gray-600">Why</th>
+            <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Name</th>
+            <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Role & Org</th>
+            <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Location</th>
+            <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Indicators</th>
+            <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Score</th>
+            <th className="text-left px-4 py-3 font-medium text-gray-600 dark:text-gray-400">Why</th>
           </tr>
         </thead>
         <tbody>
           {commenters.map((c, i) => (
-            <tr key={i} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+            <tr
+              key={i}
+              className="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors"
+            >
               <td className="px-4 py-3">
                 <a
                   href={c.linkedin_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-blue-600 hover:underline"
+                  className="font-medium text-blue-600 dark:text-blue-400 hover:underline"
                 >
                   {c.name}
                 </a>
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
                   {c.commented_on.length} post{c.commented_on.length > 1 ? "s" : ""}
                 </p>
               </td>
               <td className="px-4 py-3">
-                <p className="text-gray-800">{c.current_role || "—"}</p>
-                <p className="text-xs text-gray-500">{c.organisation || "—"}</p>
+                <p className="text-gray-800 dark:text-gray-200">{c.current_role || "—"}</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">{c.organisation || "—"}</p>
               </td>
-              <td className="px-4 py-3 text-gray-600 whitespace-nowrap">
+              <td className="px-4 py-3 text-gray-600 dark:text-gray-400 whitespace-nowrap">
                 {c.location || "—"}
               </td>
               <td className="px-4 py-3">
@@ -75,7 +78,7 @@ export default function ResultsTable({ commenters }: { commenters: RankedComment
                   {c.school_ecosystem_indicators.map((tag, j) => (
                     <span
                       key={j}
-                      className="bg-blue-50 text-blue-700 text-xs px-2 py-0.5 rounded-full whitespace-nowrap"
+                      className="bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs px-2 py-0.5 rounded-full whitespace-nowrap"
                     >
                       {tag}
                     </span>
@@ -85,7 +88,7 @@ export default function ResultsTable({ commenters }: { commenters: RankedComment
               <td className="px-4 py-3">
                 <ScoreBar score={c.relevance_score} />
               </td>
-              <td className="px-4 py-3 text-gray-600 max-w-xs text-xs leading-relaxed">
+              <td className="px-4 py-3 text-gray-600 dark:text-gray-400 max-w-xs text-xs leading-relaxed">
                 {c.explanation}
               </td>
             </tr>

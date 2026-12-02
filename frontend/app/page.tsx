@@ -55,10 +55,10 @@ export default function Home() {
   return (
     <main className="max-w-6xl mx-auto px-4 py-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-1">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-50 mb-1">
           LinkedIn Influencer Discovery
         </h1>
-        <p className="text-gray-500 text-sm">
+        <p className="text-gray-500 dark:text-gray-400 text-sm">
           Enter a phrase to find and rank school education professionals from LinkedIn posts.
         </p>
       </div>
@@ -70,7 +70,7 @@ export default function Home() {
           onChange={(e) => setPhrase(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSearch()}
           placeholder="e.g. K12 B2B Sales"
-          className="flex-1 border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <button
           onClick={handleSearch}
@@ -82,7 +82,7 @@ export default function Home() {
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm mb-6">
+        <div className="bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-lg px-4 py-3 text-sm mb-6">
           {error}
         </div>
       )}
@@ -92,7 +92,7 @@ export default function Home() {
       {!loading && result && (
         <>
           <section className="mb-8">
-            <h2 className="text-base font-semibold text-gray-700 mb-3">
+            <h2 className="text-base font-semibold text-gray-700 dark:text-gray-300 mb-3">
               {result.posts.length} posts found for &quot;{result.phrase}&quot;
             </h2>
             <div className="space-y-3">
@@ -104,23 +104,23 @@ export default function Home() {
 
           <section>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-base font-semibold text-gray-700">
+              <h2 className="text-base font-semibold text-gray-700 dark:text-gray-300">
                 {result.ranked_commenters.length} ranked commenter
                 {result.ranked_commenters.length !== 1 ? "s" : ""}
               </h2>
               <div className="flex items-center gap-2">
                 {exportError && (
-                  <span className="text-xs text-red-500">{exportError}</span>
+                  <span className="text-xs text-red-500 dark:text-red-400">{exportError}</span>
                 )}
                 <button
                   onClick={() => handleExport("csv")}
-                  className="text-xs border border-gray-300 hover:bg-gray-50 px-3 py-1.5 rounded-lg transition-colors"
+                  className="text-xs border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 px-3 py-1.5 rounded-lg transition-colors"
                 >
                   Export CSV
                 </button>
                 <button
                   onClick={() => handleExport("json")}
-                  className="text-xs border border-gray-300 hover:bg-gray-50 px-3 py-1.5 rounded-lg transition-colors"
+                  className="text-xs border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 px-3 py-1.5 rounded-lg transition-colors"
                 >
                   Export JSON
                 </button>
