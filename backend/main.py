@@ -1,13 +1,20 @@
 import os
+import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 from routes.search import router
 
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
 load_dotenv()
 
-if not os.getenv("GROQ_API_KEY"):
-    print("WARNING: GROQ_API_KEY is not set. AI analysis will return fallback results.")
+groq_key = os.getenv("GROQ_API_KEY")
+if not groq_key:
+    logger.warning("GROQ_API_KEY is not set. AI analysis will return fallback results.")
+else:
+    logger.info("GROQ_API_KEY loaded (len=%d).", len(groq_key))
 
 allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
 

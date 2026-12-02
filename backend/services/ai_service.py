@@ -1,7 +1,10 @@
 import os
 import json
 import asyncio
+import logging
 from groq import AsyncGroq
+
+logger = logging.getLogger(__name__)
 
 _client = None
 
@@ -45,11 +48,12 @@ Return only valid JSON."""
         )
         raw = response.choices[0].message.content.strip()
         return _parse_json(raw)
-    except Exception:
+    except Exception as e:
+        logger.error("Groq analysis failed for %s: %s: %s", commenter.get("name"), type(e).__name__, e)
         return {
             "school_ecosystem_indicators": [],
             "relevance_score": 0.0,
-            "explanation": "Analysis unavailable.",
+            "explanation": f"Analysis unavailable. ({type(e).__name__})",
         }
 
 
