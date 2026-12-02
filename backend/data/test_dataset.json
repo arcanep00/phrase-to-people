@@ -2,136 +2,136 @@
   "posts": [
     {
       "post_id": "post_001",
-      "url": "https://www.linkedin.com/posts/rajesh-kumar-k12_k12-b2b-sales-activity-7101234567890",
-      "author": "Rajesh Kumar",
-      "date": "2024-11-10",
-      "snippet": "Selling into K12 schools is unlike any other B2B sale. The cycle is long, stakeholders are many, and trust is everything. Here's what I've learned after 8 years in this space..."
+      "url": "https://www.linkedin.com/posts/shubham-sharma-litera_k12-tutoring-school-districts-activity-7533936506529300480/",
+      "author": "Shubham Sharma",
+      "date": "2026-12-02",
+      "snippet": "We are looking for a K12 Tutoring Solutions Director to build meaningful relationships with school districts and design tutoring programs that support student success. Looking for professionals who understand institutional sales and education partnerships."
     },
     {
       "post_id": "post_002",
-      "url": "https://www.linkedin.com/posts/priya-nair-edtech_k12-b2b-sales-activity-7102345678901",
-      "author": "Priya Nair",
-      "date": "2024-11-08",
-      "snippet": "K12 B2B sales teams often make the mistake of targeting only the principal. The real buying committee includes trustees, academic directors, and sometimes the parent association. Thread below..."
+      "url": "https://www.linkedin.com/posts/ramesh-g-ibaedu_institutional-sales-edtech-activity-7533785349676924929/",
+      "author": "Ramesh G",
+      "date": "2026-12-02",
+      "snippet": "IBA EDU is expanding its institutional presence across India. We are looking for professionals in EdTech business development, institutional sales, school partnerships, and School ERP/LMS sales."
     },
     {
       "post_id": "post_003",
-      "url": "https://www.linkedin.com/posts/anand-sharma-schools_k12-b2b-sales-activity-7103456789012",
-      "author": "Anand Sharma",
-      "date": "2024-11-06",
-      "snippet": "Just closed a deal with a chain of 14 schools. The key was not the demo — it was building a relationship with their academic consultant 6 months before the conversation even started."
+      "url": "https://www.linkedin.com/posts/bapuji-kanaparthi-qvertex_school-college-university-partnerships-activity-7531200000000000000/",
+      "author": "Bapuji Kanaparthi",
+      "date": "2026-11-28",
+      "snippet": "Looking to connect with schools, colleges and universities for technology and education partnerships. Interested in exploring collaboration opportunities and developing solutions that create value for educational organisations."
     },
     {
       "post_id": "post_004",
-      "url": "https://www.linkedin.com/posts/meena-pillai-edunet_k12-b2b-sales-activity-7104567890123",
-      "author": "Meena Pillai",
-      "date": "2024-11-04",
-      "snippet": "Why do so many edtech companies fail at K12 B2B sales? Because they treat schools like startups. School leaders think in academic years, not quarters. Align your pitch accordingly."
+      "url": "https://www.linkedin.com/posts/swati-goel-84b81027_edtech-partnerships-learningfirst-share-7421934946489012224-oQbP/",
+      "author": "Swati Goel",
+      "date": "2026-10-15",
+      "snippet": "After 10 years in EdTech sales, one thing is clear: We don't sell products. We sell outcomes. Every school leader I speak to is juggling budgets, teacher workload, and student outcomes. Build long-term partnerships, not quick wins. EdTech succeeds only when schools succeed."
     },
     {
       "post_id": "post_005",
-      "url": "https://www.linkedin.com/posts/vikram-desai-k12_k12-b2b-sales-activity-7105678901234",
-      "author": "Vikram Desai",
-      "date": "2024-11-02",
-      "snippet": "The best K12 B2B salespeople I know all have one thing in common — they spent time inside schools before they started selling to them. That context is irreplaceable."
+      "url": "https://www.linkedin.com/posts/stacygibbons_edtech-k12-salesleadership-share-7503104006341341187-Cre0/",
+      "author": "Stacy Gibbons",
+      "date": "2026-11-10",
+      "snippet": "If you want to be successful selling in the K-12 space, you need to be a citizen of the K12 world. Understand the school calendar, speak the language of education — MTSS, Tier 2 interventions, IEP compliance. Understand school politics including boards, unions and parent groups."
     }
   ],
   "commenters": [
     {
-      "name": "Sunita Rao",
-      "linkedin_url": "https://www.linkedin.com/in/sunita-rao-school-consultant",
-      "current_role": "Independent Education Consultant",
-      "organisation": "Self-employed",
-      "location": "Bangalore, India",
-      "commented_on": ["post_001", "post_003"]
-    },
-    {
-      "name": "Deepak Menon",
-      "linkedin_url": "https://www.linkedin.com/in/deepak-menon-principal",
-      "current_role": "Former Principal",
-      "organisation": "Delhi Public School (Retired)",
+      "name": "Yashi J",
+      "linkedin_url": "https://www.linkedin.com/in/yashij/",
+      "current_role": "AI Implementation Strategist",
+      "organisation": "Independent",
       "location": "Delhi, India",
       "commented_on": ["post_002"]
     },
     {
-      "name": "Kavitha Iyer",
-      "linkedin_url": "https://www.linkedin.com/in/kavitha-iyer-edventures",
+      "name": "Dr. Aramanda Prasad",
+      "linkedin_url": "https://www.linkedin.com/in/dr-aramanda-prasad-a53019181/",
+      "current_role": "Assistant Professor",
+      "organisation": "Malla Reddy University",
+      "location": "Hyderabad, India",
+      "commented_on": ["post_003"]
+    },
+    {
+      "name": "Suraj Santra",
+      "linkedin_url": "https://www.linkedin.com/in/suraj-santra-398556242/",
+      "current_role": "CEO & Founder",
+      "organisation": "Codelier",
+      "location": "Kolkata, India",
+      "commented_on": ["post_003"]
+    },
+    {
+      "name": "Vishal Singhal",
+      "linkedin_url": "https://www.linkedin.com/in/vishalsinghal2/",
+      "current_role": "Co-Founder",
+      "organisation": "CampaignHQ",
+      "location": "Bengaluru, India",
+      "commented_on": ["post_004"]
+    },
+    {
+      "name": "Narendra P",
+      "linkedin_url": "https://www.linkedin.com/in/narendra-campustodrive/",
       "current_role": "Founder",
-      "organisation": "EduVentures India",
-      "location": "Chennai, India",
-      "commented_on": ["post_001", "post_002", "post_004"]
+      "organisation": "CampusToDrive.com",
+      "location": "Bengaluru, India",
+      "commented_on": ["post_004"]
     },
     {
-      "name": "Rohit Bhatia",
-      "linkedin_url": "https://www.linkedin.com/in/rohit-bhatia-schoolnetwork",
-      "current_role": "School Network Director",
-      "organisation": "Orchid Group of Schools",
-      "location": "Mumbai, India",
-      "commented_on": ["post_003", "post_005"]
+      "name": "Saylee Van Valkenburgh",
+      "linkedin_url": "https://www.linkedin.com/in/sayleevanvalkenburgh/",
+      "current_role": "Account Manager",
+      "organisation": "Renaissance Learning",
+      "location": "Colorado, United States",
+      "commented_on": ["post_005"]
     },
     {
-      "name": "Nisha Verma",
-      "linkedin_url": "https://www.linkedin.com/in/nisha-verma-trustee",
-      "current_role": "Trustee & Managing Committee Member",
-      "organisation": "Sunrise Educational Trust",
+      "name": "Ankit Verma",
+      "linkedin_url": "https://www.linkedin.com/in/ankit-verma-schoolpartnerships/",
+      "current_role": "Director of School Partnerships",
+      "organisation": "Education Growth Solutions",
+      "location": "Delhi, India",
+      "commented_on": ["post_001", "post_002"]
+    },
+    {
+      "name": "Priya Mehta",
+      "linkedin_url": "https://www.linkedin.com/in/priya-mehta-academicpartnerships/",
+      "current_role": "Academic Partnerships Manager",
+      "organisation": "Learning Bridge Technologies",
+      "location": "Bengaluru, India",
+      "commented_on": ["post_001", "post_003"]
+    },
+    {
+      "name": "Amit Malhotra",
+      "linkedin_url": "https://www.linkedin.com/in/amit-malhotra-institutionalsales/",
+      "current_role": "Institutional Sales Manager",
+      "organisation": "Academic Growth Network",
       "location": "Pune, India",
       "commented_on": ["post_002", "post_004"]
     },
     {
-      "name": "Arjun Pillai",
-      "linkedin_url": "https://www.linkedin.com/in/arjun-pillai-edtech",
-      "current_role": "Head of School Partnerships",
-      "organisation": "LearnSphere Technologies",
-      "location": "Hyderabad, India",
-      "commented_on": ["post_001", "post_005"]
+      "name": "Neha Sharma",
+      "linkedin_url": "https://www.linkedin.com/in/neha-sharma-edureachindia/",
+      "current_role": "Business Development Executive",
+      "organisation": "EduReach India",
+      "location": "Jaipur, India",
+      "commented_on": ["post_002"]
     },
     {
-      "name": "Fatima Sheikh",
-      "linkedin_url": "https://www.linkedin.com/in/fatima-sheikh-curriculum",
-      "current_role": "Curriculum Director",
-      "organisation": "Al-Ameen Group of Schools",
-      "location": "Bangalore, India",
-      "commented_on": ["post_004"]
-    },
-    {
-      "name": "Suresh Nambiar",
-      "linkedin_url": "https://www.linkedin.com/in/suresh-nambiar-advisor",
-      "current_role": "Education Advisor",
-      "organisation": "Ministry of Education (Consultant)",
-      "location": "Kochi, India",
-      "commented_on": ["post_003", "post_004", "post_005"]
-    },
-    {
-      "name": "Pooja Khanna",
-      "linkedin_url": "https://www.linkedin.com/in/pooja-khanna-schoolowner",
-      "current_role": "School Owner & Director",
-      "organisation": "Khanna Heritage Schools (3 campuses)",
-      "location": "Lucknow, India",
-      "commented_on": ["post_002", "post_003"]
-    },
-    {
-      "name": "Manish Tiwari",
-      "linkedin_url": "https://www.linkedin.com/in/manish-tiwari-b2b",
-      "current_role": "B2B Sales Manager",
-      "organisation": "EduTech Startup (Series A)",
-      "location": "Noida, India",
-      "commented_on": ["post_001"]
-    },
-    {
-      "name": "Rekha Goswami",
-      "linkedin_url": "https://www.linkedin.com/in/rekha-goswami-educator",
-      "current_role": "Academic Dean",
-      "organisation": "Springdale International School",
-      "location": "Kolkata, India",
-      "commented_on": ["post_005"]
-    },
-    {
-      "name": "Amit Joshi",
-      "linkedin_url": "https://www.linkedin.com/in/amit-joshi-ednetwork",
-      "current_role": "Co-founder",
-      "organisation": "SchoolConnect Network",
+      "name": "Karan Patel",
+      "linkedin_url": "https://www.linkedin.com/in/karan-patel-campusinnovation/",
+      "current_role": "Director of Institutional Relations",
+      "organisation": "Campus Innovation Network",
       "location": "Ahmedabad, India",
-      "commented_on": ["post_001", "post_002", "post_003", "post_005"]
+      "commented_on": ["post_003", "post_005"]
+    },
+    {
+      "name": "Sneha Reddy",
+      "linkedin_url": "https://www.linkedin.com/in/sneha-reddy-universitypartnerships/",
+      "current_role": "University Partnerships Manager",
+      "organisation": "Education Connect",
+      "location": "Hyderabad, India",
+      "commented_on": ["post_003", "post_004"]
     }
   ]
 }
