@@ -4,8 +4,6 @@
 
 You type a phrase. It finds LinkedIn posts on that topic, pulls out everyone engaging with them, and ranks them by relevance to the school education space — scored and explained by an LLM, exportable in one click.
 
-> Built for the [EDXSO](https://edxso.com) AI Intern Assignment.
-
 ---
 
 ## How it works
