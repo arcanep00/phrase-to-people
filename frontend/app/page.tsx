@@ -5,6 +5,7 @@ import axios from "axios";
 import ResultsTable from "@/components/ResultsTable";
 import PostCard from "@/components/PostCard";
 import Skeleton from "@/components/Skeleton";
+import { useTheme } from "@/components/ThemeProvider";
 import { SearchResult } from "@/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
@@ -15,6 +16,8 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [exportError, setExportError] = useState("");
+
+  const { dark, toggle } = useTheme();
 
   async function handleSearch() {
     if (!phrase.trim()) return;
@@ -53,14 +56,39 @@ export default function Home() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-4 pt-16 pb-10">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-50 mb-1">
-          LinkedIn Influencer Discovery
-        </h1>
-        <p className="text-gray-500 dark:text-gray-400 text-sm">
-          Enter a phrase to find and rank school education professionals from LinkedIn posts.
-        </p>
+    <main className="max-w-6xl mx-auto px-4 pt-10 pb-10">
+      {/* Header row: title + dark mode toggle */}
+      <div className="flex items-start justify-between mb-8">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-50 mb-1">
+            LinkedIn Influencer Discovery
+          </h1>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">
+            Enter a phrase to find and rank school education professionals from LinkedIn posts.
+          </p>
+        </div>
+        <button
+          onClick={toggle}
+          aria-label="Toggle dark mode"
+          className="flex items-center gap-1.5 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition-colors shrink-0 ml-4"
+        >
+          {dark ? (
+            <>
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <circle cx="12" cy="12" r="5" />
+                <path strokeLinecap="round" d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+              </svg>
+              Light
+            </>
+          ) : (
+            <>
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+              </svg>
+              Dark
+            </>
+          )}
+        </button>
       </div>
 
       <div className="flex gap-3 mb-8">
