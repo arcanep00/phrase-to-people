@@ -24,7 +24,7 @@ You type a phrase. It finds LinkedIn posts on that topic, pulls out everyone eng
 | Layer | Tech |
 |---|---|
 | Backend | [Python](https://python.org) · [FastAPI](https://fastapi.tiangolo.com) · [Pydantic](https://docs.pydantic.dev) |
-| AI | [Groq API](https://console.groq.com) — `llama-3.3-70b-versatile` |
+| AI | [Groq API](https://console.groq.com) — `openai/gpt-oss-20b` |
 | Frontend | [Next.js 14](https://nextjs.org) · [React](https://react.dev) · [Tailwind CSS](https://tailwindcss.com) |
 | Export | CSV · JSON |
 
