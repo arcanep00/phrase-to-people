@@ -29,7 +29,7 @@ The dataset has 5 posts. The pipeline checks each post's snippet and author text
 Each commenter in the dataset carries a list of post IDs they commented on. The pipeline picks commenters who appeared on at least one of the matched posts, then de-duplicates by LinkedIn URL. So if someone commented on three posts, they appear once.
 
 **3. AI analysis**
-Every commenter goes through Groq's LLaMA3-70b-8192 model. The calls are made concurrently with `asyncio.gather` — not one by one — so it doesn't matter how many commenters there are, the total wait time is roughly the slowest single call.
+Every commenter goes through Groq's LLaMA 3.3 70B Versatile model (`llama-3.3-70b-versatile`). The calls are made concurrently with `asyncio.gather` — not one by one — so it doesn't matter how many commenters there are, the total wait time is roughly the slowest single call.
 
 The prompt asks the model to return three things: a list of school-ecosystem indicators that apply (e.g. consultant, former principal, school owner), a relevance score from 0.0 to 1.0, and one sentence explaining why that person does or doesn't fit.
 
